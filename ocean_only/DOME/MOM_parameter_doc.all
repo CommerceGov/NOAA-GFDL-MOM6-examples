@@ -322,6 +322,12 @@ OBC_TRACER_DZ_BUG = True        !   [Boolean] default = True
                                 ! If true, recover a bug that OBC tracer segment data is read without
                                 ! recomputing segment layer thicknesses from the current layer thicknesses and
                                 ! thermodynamic state.
+OBC_TANGENTIAL_RAD_NS_BUG = True !   [Boolean] default = True
+                                ! If true, recover two indexing bugs in the tangential radiation and nudging at
+                                ! OBC segments.  At northern segments with ORLANSKI_TAN or ORLANSKI_GRAD, the
+                                ! phase speed is found one point too far into the interior if OBC_RAD_VEL_WT =
+                                ! 1.  At southern segments with OBLIQUE_GRAD, NUDGED_GRAD is only applied at one
+                                ! point.
 OBC_SEGMENT_001 = "J=N,I=110:100,SIMPLE" !
                                 ! Documentation needs to be dynamic?????
 OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT = 0.0 !   [m] default = 0.0
