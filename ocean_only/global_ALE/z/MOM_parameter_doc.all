@@ -2466,7 +2466,7 @@ KHTR = 600.0                    !   [m2 s-1] default = 0.0
 KHTR_MIN = 50.0                 !   [m2 s-1] default = 0.0
                                 ! The minimum along-isopycnal tracer diffusivity.
 FULL_DEPTH_KHTR_MIN = False     !   [Boolean] default = False
-                                ! If true, KHTR_MIN is enforced throughout the whole water column. Otherwise,
+                                ! If true, KHTR_MIN is enforced throughout the whole water column.  Otherwise,
                                 ! KHTR_MIN is only enforced at the surface. This parameter is only available
                                 ! when KHTR_USE_EBT_STRUCT=True and KHTR_MIN>0.
 KHTR_MAX = 900.0                !   [m2 s-1] default = 0.0
