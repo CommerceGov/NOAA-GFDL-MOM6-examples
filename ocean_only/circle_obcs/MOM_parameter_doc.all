@@ -248,6 +248,16 @@ MAXIMUM_DEPTH = 600.0           !   [m]
 ! if any.
 OBC_NUMBER_OF_SEGMENTS = 4      ! default = 0
                                 ! The number of open boundary segments.
+OBC_USER_CONFIG = "none"        ! default = "none"
+                                ! A string that sets how the user code is invoked to set open boundary data:
+                                !     DOME          - specified inflow on northern boundary
+                                !     dyed_channel  - supercritical with dye on the inflow boundary
+                                !     dyed_obcs     - circle_obcs with dyes on the open boundaries
+                                !     Kelvin        - barotropic Kelvin wave forcing on the western boundary
+                                !     shelfwave     - Flather with shelf wave forcing on western boundary
+                                !     supercritical - now only needed here for the allocations
+                                !     tidal_bay     - Flather with tidal forcing on eastern boundary
+                                !     USER          - user specified
 OBC_VORTICITY_CONFIG = "freeslip" ! default = "freeslip"
                                 ! Configuration for relative vorticity in momentum advection at open boundaries.
                                 ! Options are:
@@ -531,14 +541,6 @@ SPONGE = False                  !   [Boolean] default = False
 OBC_VALUE_UPDATE_BUG = True     !   [Boolean] default = True
                                 ! If true, recover a bug that OBC segment data does not update if all segments
                                 ! use 'value' and none uses 'file'.
-USE_TIDAL_BAY_OBC = False       !   [Boolean] default = False
-                                ! If true, use the tidal_bay open boundary.
-USE_KELVIN_WAVE_OBC = False     !   [Boolean] default = False
-                                ! If true, use the Kelvin wave open boundary.
-USE_SHELFWAVE_OBC = False       !   [Boolean] default = False
-                                ! If true, use the shelfwave open boundary.
-USE_DYED_CHANNEL_OBC = False    !   [Boolean] default = False
-                                ! If true, use the dyed channel open boundary.
 OBC_SEGMENT_001_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0" !
                                 ! OBC segment docs
 OBC_SEGMENT_002_DATA = "U=value:0.0,V=value:0.0,SSH=value:0.0" !
@@ -644,16 +646,6 @@ VELOCITY_CONFIG = "zero"        ! default = "zero"
                                 !     USER - call a user modified routine.
 ODA_INCUPD = False              !   [Boolean] default = False
                                 ! If true, oda incremental updates will be applied everywhere in the domain.
-OBC_USER_CONFIG = "none"        ! default = "none"
-                                ! A string that sets how the user code is invoked to set open boundary data:
-                                !     DOME          - specified inflow on northern boundary
-                                !     dyed_channel  - supercritical with dye on the inflow boundary
-                                !     dyed_obcs     - circle_obcs with dyes on the open boundaries
-                                !     Kelvin        - barotropic Kelvin wave forcing on the western boundary
-                                !     shelfwave     - Flather with shelf wave forcing on western boundary
-                                !     supercritical - now only needed here for the allocations
-                                !     tidal_bay     - Flather with tidal forcing on eastern boundary
-                                !     USER          - user specified
 
 ! === module MOM_diag_mediator ===
 NUM_DIAG_COORDS = 1             ! default = 1
