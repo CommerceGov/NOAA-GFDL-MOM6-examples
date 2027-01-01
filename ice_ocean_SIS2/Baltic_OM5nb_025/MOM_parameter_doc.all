@@ -1478,6 +1478,10 @@ MASS_WEIGHT_IN_PRESSURE_GRADIENT_TOP = True !   [Boolean] default = True
 MASS_WEIGHT_IN_PGF_VANISHED_ONLY = False !   [Boolean] default = False
                                 ! If true, use mass weighting when interpolating T/S for integrals only if one
                                 ! side is vanished according to RESET_INTXPA_H_NONVANISHED.
+MASS_WEIGHT_IN_PGF_WRIGHT_BUG = True !   [Boolean] default = True
+                                ! If true, recover a bug that omits the mass weighting of T/S in the y-direction
+                                ! in the analytic integrals of the Wright equations of state in non-Boussinesq
+                                ! mode.
 CORRECTION_INTXPA = False       !   [Boolean] default = False
                                 ! If true, use a correction for surface pressure curvature in intx_pa.
 RESET_INTXPA_INTEGRAL = False   !   [Boolean] default = False
