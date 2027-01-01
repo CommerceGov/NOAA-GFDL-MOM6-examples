@@ -319,6 +319,11 @@ OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = False
                                 ! If true, set the OBC tracer reservoirs at the startup of a new run from the
                                 ! interior tracer concentrations regardless of properties that may be explicitly
                                 ! specified for the reservoir concentrations.
+OBC_CASE_INIT_BUG = True        !   [Boolean] default = True
+                                ! If true, recover a bug that the cases selected by OBC_USER_CONFIG with
+                                ! time-varying data (dyed_channel, Kelvin, shelfwave and tidal_bay) do not set
+                                ! their data at startup, so that they are zero until they are first updated
+                                ! during the run.
 OBC_TEMP_SALT_NEEDED_BUG = True !   [Boolean] default = True
                                 ! If true, recover a bug that OBC temperature and salinity can be ignored even
                                 ! if they are registered tracers in the rest of the model.
@@ -535,6 +540,18 @@ SPONGE = True                   !   [Boolean] default = False
 OBC_VALUE_UPDATE_BUG = True     !   [Boolean] default = True
                                 ! If true, recover a bug that OBC segment data does not update if all segments
                                 ! use 'value' and none uses 'file'.
+DOME_INFLOW_THICKNESS = 300.0   !   [m] default = 300.0
+                                ! The thickness of the dense DOME inflow at the inner edge.
+DOME_INFLOW_RI_TRANS = 0.3333333333333333 !   [nondim] default = 0.3333333333333333
+                                ! The shear Richardson number in the transition region of the specified DOME
+                                ! inflow shear profile.
+DENSITY_RANGE = 2.0             !   [kg m-3] default = 2.0
+                                ! The range of reference potential densities in the layers.
+LIGHTEST_DENSITY = 1030.0       !   [kg m-3] default = 1031.0
+                                ! The reference potential density used for layer 1.
+DOME_INFLOW_F = 1.0E-04         !   [s-1] default = 1.0E-04
+                                ! The value of the Coriolis parameter that is used to determine the DOME inflow
+                                ! properties.
 
 ! === module MOM_coord_initialization ===
 COORD_CONFIG = "layer_ref"      ! default = "none"
@@ -557,10 +574,6 @@ COORD_CONFIG = "layer_ref"      ! default = "none"
                                 !     USER - call a user modified routine.
 GFS = 9.8                       !   [m s-2] default = 9.8
                                 ! The reduced gravity at the free surface.
-LIGHTEST_DENSITY = 1030.0       !   [kg m-3] default = 1031.0
-                                ! The reference potential density used for layer 1.
-DENSITY_RANGE = 2.0             !   [kg m-3] default = 2.0
-                                ! The range of reference potential densities in the layers.
 
 ! === module MOM_state_initialization ===
 INPUTDIR = "INPUT"              ! default = "."
@@ -640,14 +653,6 @@ DOME_SPONGE_WIDTH = 200.0       !   [km] default = 200.0
                                 ! The width of the DOME sponges.
 !Total sponge columns = 2400    !
                                 ! The total number of columns where sponges are applied.
-DOME_INFLOW_THICKNESS = 300.0   !   [m] default = 300.0
-                                ! The thickness of the dense DOME inflow at the inner edge.
-DOME_INFLOW_RI_TRANS = 0.3333333333333333 !   [nondim] default = 0.3333333333333333
-                                ! The shear Richardson number in the transition region of the specified DOME
-                                ! inflow shear profile.
-DOME_INFLOW_F = 1.0E-04         !   [s-1] default = 1.0E-04
-                                ! The value of the Coriolis parameter that is used to determine the DOME inflow
-                                ! properties.
 
 ! === module MOM_diag_mediator ===
 NUM_DIAG_COORDS = 1             ! default = 1
